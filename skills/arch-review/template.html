@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TITLE: design, build and decisions</title>
+<style>
+  :root { --text: #1c1e21; --muted: #5f6672; --line: #d9dde3; --soft: #f5f6f8; --accent: #1f5fbf; --ok: #1a7f4b; --warn: #a15c00; }
+  @media (prefers-color-scheme: dark) {
+    :root { --text: #e6e8eb; --muted: #9aa3ae; --line: #343a43; --soft: #1f2329; --accent: #7fb0ff; --ok: #5fcf95; --warn: #e0a84a; }
+    body { background: #15181c; }
+  }
+  body { font: 15px/1.55 -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; color: var(--text); max-width: 980px; margin: 32px auto; padding: 0 24px 64px; }
+  h1 { font-size: 26px; margin: 0 0 4px; }
+  h2 { font-size: 19px; margin: 40px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+  h3 { font-size: 15px; margin: 22px 0 6px; }
+  p { margin: 8px 0; }
+  .meta { color: var(--muted); margin-bottom: 20px; }
+  table { border-collapse: collapse; width: 100%; margin: 10px 0 14px; font-size: 14px; }
+  th, td { text-align: left; vertical-align: top; padding: 7px 10px; border-bottom: 1px solid var(--line); }
+  th { background: var(--soft); font-weight: 600; }
+  td.num, th.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  code { font: 13px ui-monospace, Menlo, Consolas, monospace; background: var(--soft); padding: 1px 5px; border-radius: 4px; }
+  ul, ol { margin: 6px 0 10px; padding-left: 22px; }
+  li { margin: 4px 0; }
+  .summary { background: var(--soft); border-left: 4px solid var(--accent); padding: 12px 16px; border-radius: 4px; }
+  .ok { color: var(--ok); font-weight: 600; }
+  .warn { color: var(--warn); font-weight: 600; }
+  .open { color: var(--accent); font-weight: 600; }
+  .note { color: var(--muted); font-size: 13.5px; }
+  .tag { color: var(--warn); font-size: 12px; font-weight: 600; border: 1px solid currentColor; border-radius: 3px; padding: 0 5px; white-space: nowrap; }
+  .st { font-size: 12px; font-weight: 700; border-radius: 3px; padding: 1px 6px; white-space: nowrap; letter-spacing: 0.03em; }
+  .st.open { color: var(--accent); border: 1px solid currentColor; }
+  .st.closed { color: var(--muted); border: 1px solid var(--line); }
+  tr.closed td { color: var(--muted); }
+  a { color: var(--accent); }
+  nav a { text-decoration: none; margin-right: 14px; font-size: 14px; }
+  svg { display: block; width: 100%; max-width: 860px; height: auto; margin: 12px 0 4px; color: var(--text); }
+  svg rect { fill: var(--soft); stroke: var(--line); stroke-width: 1.5; }
+  svg text { fill: currentColor; font: 14px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; text-anchor: middle; }
+  svg text.sub { font-size: 11.5px; fill: var(--muted); }
+  svg text.n { font-size: 12px; font-weight: 600; }
+  svg .built { stroke: currentColor; stroke-width: 1.4; fill: none; }
+  svg .target { stroke: var(--accent); stroke-width: 1.6; fill: none; stroke-dasharray: 6 4; }
+</style>
+</head>
+<body>
+
+<h1>TITLE: design, build and decisions</h1>
+<div class="meta">Built and tested on WHERE on DATE. Design rule set on DATE. COMMITTED OR NOT. Source document: <code>PATH</code>.</div>
+
+<nav>
+  <a href="#summary">Summary</a><a href="#design">Design</a><a href="#flows">Request flows</a><a href="#build">Build against target</a>
+  <a href="#decisions">Decisions</a><a href="#next">Next steps</a><a href="#risks">Risks and limits</a><a href="#evidence">Evidence</a>
+</nav>
+
+<h2 id="summary">Summary</h2>
+<div class="summary">
+<ul>
+  <li><strong>The rule.</strong> The user's sentence on what belongs where.</li>
+  <li><strong>What is built and proven.</strong> ...</li>
+  <li><strong>What is on the wrong side.</strong> ...</li>
+  <li><strong>What needs deciding.</strong> N questions are OPEN and M CLOSED; K of the OPEN ones block building. More follow once these are answered, or: none of them opens a further question (see <a href="#decisions">Decisions</a>).</li>
+  <li><strong>State.</strong> What is running, what is committed.</li>
+</ul>
+</div>
+
+<h2 id="design">Design</h2>
+
+<h3>The rule</h3>
+<ul>
+  <li><strong>DATE:</strong> the rule, in the user's words.</li>
+</ul>
+<p>The test for a piece of code: ONE QUESTION THAT SORTS A PIECE.</p>
+
+<h3>Decided in this review</h3>
+<ul>
+  <li id="d1"><strong>D1, DATE:</strong> the decision in full, and what it changes.</li>
+  <li id="d2"><strong>D2, DATE:</strong> ...</li>
+  <li id="d3"><strong>D3, DATE:</strong> ...</li>
+</ul>
+
+<h3>Components and calls</h3>
+<svg viewBox="0 0 860 320" role="img" aria-label="Components and the calls between them">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill: currentColor"/></marker>
+    <marker id="arrow-target" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill: var(--accent)"/></marker>
+  </defs>
+  <rect x="10" y="135" width="110" height="50" rx="6"/><text x="65" y="165">Client</text>
+  <rect x="180" y="125" width="130" height="70" rx="6"/><text x="245" y="156">Entry</text><text class="sub" x="245" y="174">what it owns</text>
+  <rect x="400" y="20" width="190" height="70" rx="6"/><text x="495" y="51">Component A</text><text class="sub" x="495" y="69">what it owns</text>
+  <rect x="400" y="125" width="190" height="70" rx="6"/><text x="495" y="156">Component B</text><text class="sub" x="495" y="174">what it owns</text>
+  <rect x="400" y="230" width="190" height="70" rx="6"/><text x="495" y="261">Component C</text><text class="sub" x="495" y="279">what it owns</text>
+  <rect x="720" y="20" width="120" height="70" rx="6"/><text x="780" y="60">External</text>
+
+  <line class="built" x1="120" y1="160" x2="180" y2="160" marker-end="url(#arrow)"/><text class="n" x="150" y="152">1</text>
+  <line class="built" x1="310" y1="145" x2="400" y2="62" marker-end="url(#arrow)"/><text class="n" x="345" y="92">2</text>
+  <line class="built" x1="310" y1="160" x2="400" y2="160" marker-end="url(#arrow)"/><text class="n" x="355" y="152">3</text>
+  <line class="built" x1="310" y1="175" x2="400" y2="258" marker-end="url(#arrow)"/><text class="n" x="345" y="236">4</text>
+  <line class="built" x1="540" y1="125" x2="540" y2="90" marker-end="url(#arrow)"/><text class="n" x="552" y="112">5</text>
+  <polyline class="built" points="590,255 625,255 625,82 590,82" marker-end="url(#arrow)"/><text class="n" x="612" y="172">6</text>
+  <line class="built" x1="590" y1="40" x2="720" y2="40" marker-end="url(#arrow)"/><text class="n" x="655" y="32">7</text>
+  <polyline class="target" points="590,66 665,66 665,280 590,280" marker-end="url(#arrow-target)"/><text class="n" x="679" y="178" style="fill: var(--accent)">8</text>
+</svg>
+<ol>
+  <li>What call 1 is.</li>
+  <li>...</li>
+  <li><span class="open">Target, not built:</span> what call 8 would be.</li>
+</ol>
+
+<h3>Who owns what in the target</h3>
+<table>
+  <tr><th>Component</th><th>Owns</th><th>Does not hold</th></tr>
+  <tr><td><strong>Component A</strong></td><td>...</td><td>...</td></tr>
+</table>
+
+<h3>A design choice with alternatives</h3>
+<table>
+  <tr><th>Option</th><th>How it works</th><th>Outcome</th></tr>
+  <tr><td><strong>Option 1</strong></td><td>...</td><td><span class="ok">In use, checked</span></td></tr>
+  <tr><td><strong>Option 2</strong></td><td>...</td><td><span class="warn">Not possible:</span> why</td></tr>
+  <tr><td><strong>Option 3</strong></td><td>...</td><td>Not built. What it would need.</td></tr>
+</table>
+
+<h2 id="flows">Request flows</h2>
+<table>
+  <tr><th>Request</th><th>Before this work</th><th>Built now</th><th>Target: what the design rule asks for</th></tr>
+  <tr><td>Kind of request</td><td>...</td><td>...</td><td>... Say where the flow is not designed yet.</td></tr>
+</table>
+
+<h2 id="build">Build against target</h2>
+<p>Every piece, where it is in this build, and where the rule puts it.</p>
+<table>
+  <tr><th>Piece</th><th>In this build</th><th>Where the design rule puts it</th><th>Status</th></tr>
+  <tr><td>A piece on the right side</td><td>Component B</td><td>Component B</td><td><span class="ok">In place</span></td></tr>
+  <tr><td>A piece on the wrong side</td><td>Component A</td><td>Component C</td><td><span class="warn">Wrong side</span></td></tr>
+  <tr><td>A piece that has not moved</td><td>Component C</td><td>Component B</td><td><span class="warn">Not moved</span></td></tr>
+  <tr><td>A piece the rule does not sort</td><td>Component B</td><td colspan="2"><span class="open">Open decision</span></td></tr>
+</table>
+
+<h3>What is missing or different</h3>
+<ul>
+  <li><strong>Gap.</strong> What a client or operator would notice.</li>
+</ul>
+
+<h3>Choices that were mine</h3>
+<ul>
+  <li><strong>Choice.</strong> What was asked, what I did beyond it, and where it conflicts with the rule.</li>
+</ul>
+
+<h2 id="decisions">Decisions needed</h2>
+<p>Every question of this review, open ones first. Comment on an OPEN row to answer it; "yes" accepts my recommendation. A row turns CLOSED when your answer is recorded in Design and in the source document. A row you ask something on stays OPEN until it has an answer.</p>
+<table>
+  <tr><th>Status</th><th>Question</th><th>Background</th><th>What follows, and why I recommend yes</th></tr>
+  <tr><td><span class="st open">OPEN</span></td><td><strong>D4.</strong> A plain design question that "yes" answers the way I recommend? <span class="tag">blocks building</span></td><td>The facts needed to answer it. Any direction you already gave, quoted with its date, and where a spec departs from it.</td><td>If yes, what follows. If no, what follows. Why I recommend yes.</td></tr>
+  <tr><td><span class="st open">OPEN</span></td><td><strong>D5.</strong> A design question I have no basis to recommend on? <span class="note">Opened by D2.</span></td><td>...</td><td>What each answer leads to, and what the answer depends on.</td></tr>
+  <tr class="closed"><td><span class="st closed">CLOSED</span></td><td><strong>D1.</strong> The question as it was asked?</td><td colspan="2">The answer in a few words. <span class="note">DATE.</span> <a href="#d1">Design</a></td></tr>
+  <tr class="closed"><td><span class="st closed">CLOSED</span></td><td><strong>D2.</strong> ...</td><td colspan="2">... <span class="note">DATE.</span> <a href="#d2">Design</a></td></tr>
+  <tr class="closed"><td><span class="st closed">CLOSED</span></td><td><strong>D3.</strong> A question that was withdrawn?</td><td colspan="2">Withdrawn: replaced by D4. <span class="note">DATE.</span> <a href="#d4">Design</a></td></tr>
+</table>
+<p class="note">2 OPEN, 3 CLOSED. The answer to D4 opens further questions. Or: none of the OPEN rows opens a further question.</p>
+
+<h2 id="next">Next steps</h2>
+<p>Proposed order. None of it is started, and steps N to M depend on the decisions above.</p>
+<ol>
+  <li>...</li>
+</ol>
+
+<h2 id="risks">Risks and limits</h2>
+
+<h3>Operational limits</h3>
+<ul>
+  <li>...</li>
+</ul>
+
+<h3>What changed for clients</h3>
+<ul>
+  <li>...</li>
+</ul>
+
+<h3>Not tested</h3>
+<ul>
+  <li><strong>Area:</strong> what was not tested and why.</li>
+</ul>
+
+<h2 id="evidence">Evidence</h2>
+
+<h3>State</h3>
+<table>
+  <tr><th>Where</th><th>State</th></tr>
+  <tr><td>Deployment</td><td>What it runs</td></tr>
+  <tr><td>Repository, branch</td><td>Committed or not</td></tr>
+</table>
+
+<h3>Check results</h3>
+<p>Where each check ran.</p>
+<table>
+  <tr><th>Check</th><th>Result</th></tr>
+  <tr><td>Name of the check</td><td><span class="ok">N of N</span></td></tr>
+  <tr><td>Name of the check</td><td><span class="ok">N pass</span>, <span class="warn">M fail</span>. Why they fail.</td></tr>
+</table>
+
+<h3>Code changes</h3>
+<table>
+  <tr><th>File</th><th class="num">Lines</th><th>What it does</th></tr>
+  <tr><td><code>path/file</code></td><td class="num">0</td><td>...</td></tr>
+</table>
+
+</body>
+</html>
