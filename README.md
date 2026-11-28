@@ -42,9 +42,28 @@ Hooks and the task list are switched on in `~/.claude/settings.json`, which is n
           { "type": "command", "command": "python3 ~/.claude/hooks/block-stale-infra.py" }
         ]
       }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          { "type": "prompt", "prompt": "<the prompt below>" }
+        ]
+      }
     ]
   }
 }
+```
+
+The `Stop` hook enforces the claims rule in `CLAUDE.md`: a small model reads each final reply and sends the agent back when a claim names no check. Its prompt:
+
+```text
+You check one reply from a coding agent before it reaches the user. Hook input: $ARGUMENTS
+
+If stop_hook_active is true, return {"ok": true}.
+
+Read last_assistant_message. Find claims about current state: that something is fixed, works, passes, is deployed, merged, or verified, that something exists or is gone, or that something is the cause of a problem. A claim is supported when the reply names the check behind it (a command, test, query, file read, or browser step) and its result, or marks the claim "unchecked" or as a hypothesis. Plans, proposals, questions, opinions, and statements of what the agent will do next are not claims.
+
+If there are no claims, or every claim is supported, return {"ok": true}. Otherwise return {"ok": false, "reason": "<quote each unsupported claim, then: name the check and its result, run the check now, or mark the claim unchecked>"}. Do not judge whether a claim is true, only whether it is supported.
 ```
 
 ## Things to change before you rely on it
