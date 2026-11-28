@@ -10,6 +10,7 @@ My Claude Code set-up: the instructions every session gets, the skills I wrote, 
 | `skills/arch-review` | Drafts an architecture review as one HTML file for inline review |
 | `skills/conventional-commit` | Commit messages in Conventional Commits form |
 | `skills/ticket` | Files work for later as GitHub issues in one repo |
+| `skills/weekly-retro` | Reviews a week of transcripts and proposes up to three harness changes as one pull request |
 | `hooks/allow-readonly-bash.sh` | PreToolUse: auto-approves clearly read-only shell commands, never denies |
 | `hooks/block-stale-infra.py` | PreToolUse: refuses `pulumi` and `aws` commands on a checkout behind origin |
 | `hooks/require-finished-todos.py` | Stop: refuses to end a turn while a to-do is neither completed nor recorded as blocked |
