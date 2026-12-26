@@ -27,6 +27,7 @@ fi
 for skill in "$repo"/skills/*/; do
   link "${skill%/}" "$claude/skills/$(basename "$skill")"
 done
-for file in "$repo"/hooks/* "$repo"/agents/*; do
+for file in "$repo"/hooks/* "$repo"/agents/* "$repo"/scripts/*; do
+  [ -e "$file" ] || continue
   link "$file" "$claude/$(basename "$(dirname "$file")")/$(basename "$file")"
 done

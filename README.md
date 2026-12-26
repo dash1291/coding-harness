@@ -15,7 +15,10 @@ My Claude Code set-up: the instructions every session gets, the skills I wrote, 
 | `hooks/allow-readonly-bash.sh` | PreToolUse: auto-approves clearly read-only shell commands, never denies |
 | `hooks/block-stale-infra.py` | PreToolUse: refuses `pulumi` and `aws` commands on a checkout behind origin |
 | `hooks/require-finished-todos.py` | Stop: refuses to end a turn while a to-do is neither completed nor recorded as blocked |
-| `agents/headline-copywriter.md` | A subagent for headlines |
+| `hooks/require-delegation.py` | PreToolUse: refuses the main session's edits to code files in a git checkout, so implementation goes to `scripts/delegate-pi.sh`; subagents and Markdown are let through |
+| `scripts/delegate-pi.sh` | Runs the pi coding agent on a spec file in a git checkout; sources `~/.claude/delegate-pi.env` if present, for the machine's `PATH` and API key; refuses to start when the gate extension is missing |
+| `scripts/pi-gate.ts` | A pi extension `delegate-pi.sh` loads on every run: refuses `git push` and `psql` commands that contain a write statement before they reach the shell. It reads the command text, so a write sent from a script file is not caught. |
+| `agents/implementer.md` | A subagent on Opus that implements one spec and reports its checks; used when pi cannot |
 | `link.sh` | Links all of the above into `~/.claude` |
 
 ## Using it
@@ -42,6 +45,12 @@ Hooks and the task list are switched on in `~/.claude/settings.json`, which is n
         "hooks": [
           { "type": "command", "command": "bash ~/.claude/hooks/allow-readonly-bash.sh" },
           { "type": "command", "command": "python3 ~/.claude/hooks/block-stale-infra.py" }
+        ]
+      },
+      {
+        "matcher": "Edit|Write|NotebookEdit",
+        "hooks": [
+          { "type": "command", "command": "python3 ~/.claude/hooks/require-delegation.py" }
         ]
       }
     ],
@@ -72,4 +81,5 @@ If there are no claims, or every claim is supported, return {"ok": true}. Otherw
 
 - **`skills/ticket` and the "Tasks" section of `CLAUDE.md`** name my private tickets repo and my project labels. Put your own repo and labels there.
 - **`hooks/require-finished-todos.py` is not registered above.** To try it, add it as a `Stop` hook. With `STOP_HOOK_OBSERVE=1` in front of the command it only logs what it would have blocked, to `~/.claude/stop-hook.log`.
+- **`hooks/require-delegation.py` and the "Delegation" section of `CLAUDE.md`** assume the pi coding agent and a model key in `~/.claude/delegate-pi.env`. Leave the hook unregistered if you do not delegate. With `DELEGATION_HOOK_OBSERVE=1` in front of the command it only logs what it would have refused, to `~/.claude/delegation-hook.log`. A session edits code itself once `~/.claude/direct-edits/<session id>` exists.
 - **`hooks/block-stale-infra.py`** only matters if your sessions run `pulumi` or `aws`.
