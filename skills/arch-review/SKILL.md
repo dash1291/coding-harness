@@ -27,9 +27,9 @@ Start from `template.html` in this skill's folder. It has the styling, light and
 2. **Body.** Headings chosen for the topic; the nav gets one anchor per body section. Rules:
    - Every fact names its source (file:line, document, command, date).
    - Anything proposed or not built is labelled so; in a diagram it is dashed in the accent colour.
-   - No section exists to satisfy a template. A section with nothing to say is left out.
+   - No section exists to satisfy a template. A section with nothing to say is left out, and this holds for the sub-tables of Sources and state too.
 
-   Example bodies, to copy from and not to fill in whole (the template keeps one example block for each piece):
+   Example bodies, to copy from and not to fill in whole (the template comment holds blocks for a diagram, who owns what, options, request flows, build against target, and decided in this review; a decision note or migration body is written freehand):
 
    | Document | Body sections |
    |---|---|
