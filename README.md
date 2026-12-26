@@ -7,7 +7,7 @@ My Claude Code set-up: the instructions every session gets, the skills I wrote, 
 | Path | What |
 |---|---|
 | `CLAUDE.md` | Instructions for every session |
-| `skills/arch-review` | Drafts an architecture review as one HTML file for inline review |
+| `skills/arch-review` | Drafts a design review document in a minimal frame as one HTML file for inline review |
 | `skills/conventional-commit` | Commit messages in Conventional Commits form |
 | `skills/ticket` | Files work for later as GitHub issues in one repo |
 | `skills/weekly-retro` | Reviews a week of transcripts and proposes up to three harness changes as one pull request |

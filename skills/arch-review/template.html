@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TITLE: design, build and decisions</title>
+<title>TITLE: design review</title>
 <style>
   :root { --text: #1c1e21; --muted: #5f6672; --line: #d9dde3; --soft: #f5f6f8; --accent: #1f5fbf; --ok: #1a7f4b; --warn: #a15c00; }
   @media (prefers-color-scheme: dark) {
@@ -45,40 +45,67 @@
 </style>
 </head>
 <body>
-
-<h1>TITLE: design, build and decisions</h1>
-<div class="meta">Built and tested on WHERE on DATE. Design rule set on DATE. COMMITTED OR NOT. Source document: <code>PATH</code>.</div>
+<h1>TITLE: design review</h1>
+<div class="meta">Read on DATE at COMMIT. COMMITTED OR NOT. Source document: <code>PATH</code>.</div>
 
 <nav>
-  <a href="#summary">Summary</a><a href="#design">Design</a><a href="#flows">Request flows</a><a href="#build">Build against target</a>
-  <a href="#decisions">Decisions</a><a href="#next">Next steps</a><a href="#risks">Risks and limits</a><a href="#evidence">Evidence</a>
+  <a href="#summary">Summary</a><a href="#body">BODY HEADING</a><a href="#decisions">Decisions</a><a href="#sources">Sources</a>
 </nav>
 
 <h2 id="summary">Summary</h2>
 <div class="summary">
 <ul>
-  <li><strong>The rule.</strong> The user's sentence on what belongs where.</li>
-  <li><strong>What is built and proven.</strong> ...</li>
-  <li><strong>What is on the wrong side.</strong> ...</li>
+  <li><strong>Point 1.</strong> ...</li>
+  <li><strong>Point 2.</strong> ...</li>
+  <li><strong>Point 3.</strong> ...</li>
+  <li><strong>Point 4.</strong> ...</li>
   <li><strong>What needs deciding.</strong> N questions are OPEN and M CLOSED; K of the OPEN ones block building. More follow once these are answered, or: none of them opens a further question (see <a href="#decisions">Decisions</a>).</li>
-  <li><strong>State.</strong> What is running, what is committed.</li>
 </ul>
 </div>
 
-<h2 id="design">Design</h2>
+<!-- Body: the author adds the sections the topic needs, each with the facts' sources, and may copy the example blocks at the end of this file. -->
+<h2 id="body">BODY HEADING</h2>
+<p>Every fact names its source. Anything proposed or not built is labelled as such.</p>
 
-<h3>The rule</h3>
+<h2 id="decisions">Decisions needed</h2>
+<p>Every question of this review, open ones first. Comment on an OPEN row to answer it; "yes" accepts my recommendation. A row turns CLOSED when your answer is recorded in the body and in the source document. A row you ask something on stays OPEN until it has an answer.</p>
+<table>
+  <tr><th>Status</th><th>Question</th><th>Background</th><th>What follows, and why I recommend yes</th></tr>
+  <tr><td><span class="st open">OPEN</span></td><td><strong>D4.</strong> A plain design question that "yes" answers the way I recommend? <span class="tag">blocks building</span></td><td>The facts needed to answer it. Any direction you already gave, quoted with its date, and where a spec departs from it.</td><td>If yes, what follows. If no, what follows. Why I recommend yes.</td></tr>
+  <tr><td><span class="st open">OPEN</span></td><td><strong>D5.</strong> A design question I have no basis to recommend on? <span class="note">Opened by D2.</span></td><td>...</td><td>What each answer leads to, and what the answer depends on.</td></tr>
+  <tr class="closed"><td><span class="st closed">CLOSED</span></td><td><strong>D1.</strong> The question as it was asked?</td><td colspan="2">The answer in a few words. <span class="note">DATE.</span> <a href="#d1">Recorded</a></td></tr>
+  <tr class="closed"><td><span class="st closed">CLOSED</span></td><td><strong>D2.</strong> ...</td><td colspan="2">... <span class="note">DATE.</span> <a href="#d2">Recorded</a></td></tr>
+  <tr class="closed"><td><span class="st closed">CLOSED</span></td><td><strong>D3.</strong> A question that was withdrawn?</td><td colspan="2">Withdrawn: replaced by D4. <span class="note">DATE.</span> <a href="#d4">Recorded</a></td></tr>
+</table>
+<p class="note">2 OPEN, 3 CLOSED. The answer to D4 opens further questions. Or: none of the OPEN rows opens a further question.</p>
+
+<h2 id="sources">Sources and state</h2>
+
+<h3>What was read</h3>
+<table>
+  <tr><th>Source</th><th>Commit or date</th><th>What it showed</th></tr>
+  <tr><td><code>path/file</code></td><td>COMMIT or DATE</td><td>...</td></tr>
+</table>
+
+<h3>What runs where</h3>
+<table>
+  <tr><th>Where</th><th>State</th></tr>
+  <tr><td>Deployment or branch</td><td>What it runs, committed or not</td></tr>
+</table>
+
+<h3>Not checked</h3>
 <ul>
-  <li><strong>DATE:</strong> the rule, in the user's words.</li>
+  <li><strong>Area:</strong> what was not checked and why.</li>
 </ul>
-<p>The test for a piece of code: ONE QUESTION THAT SORTS A PIECE.</p>
+
+<!--
+Example body blocks: copy what the topic needs, delete the rest.
 
 <h3>Decided in this review</h3>
 <ul>
-  <li id="d1"><strong>D1, DATE:</strong> the decision in full, and what it changes.</li>
-  <li id="d2"><strong>D2, DATE:</strong> ...</li>
-  <li id="d3"><strong>D3, DATE:</strong> ...</li>
+  <li id="d1"><strong>D1, DATE:</strong> the decision in full, and what it changes. The CLOSED row links here.</li>
 </ul>
+
 
 <h3>Components and calls</h3>
 <svg viewBox="0 0 860 320" role="img" aria-label="Components and the calls between them">
@@ -148,63 +175,7 @@
   <li><strong>Choice.</strong> What was asked, what I did beyond it, and where it conflicts with the rule.</li>
 </ul>
 
-<h2 id="decisions">Decisions needed</h2>
-<p>Every question of this review, open ones first. Comment on an OPEN row to answer it; "yes" accepts my recommendation. A row turns CLOSED when your answer is recorded in Design and in the source document. A row you ask something on stays OPEN until it has an answer.</p>
-<table>
-  <tr><th>Status</th><th>Question</th><th>Background</th><th>What follows, and why I recommend yes</th></tr>
-  <tr><td><span class="st open">OPEN</span></td><td><strong>D4.</strong> A plain design question that "yes" answers the way I recommend? <span class="tag">blocks building</span></td><td>The facts needed to answer it. Any direction you already gave, quoted with its date, and where a spec departs from it.</td><td>If yes, what follows. If no, what follows. Why I recommend yes.</td></tr>
-  <tr><td><span class="st open">OPEN</span></td><td><strong>D5.</strong> A design question I have no basis to recommend on? <span class="note">Opened by D2.</span></td><td>...</td><td>What each answer leads to, and what the answer depends on.</td></tr>
-  <tr class="closed"><td><span class="st closed">CLOSED</span></td><td><strong>D1.</strong> The question as it was asked?</td><td colspan="2">The answer in a few words. <span class="note">DATE.</span> <a href="#d1">Design</a></td></tr>
-  <tr class="closed"><td><span class="st closed">CLOSED</span></td><td><strong>D2.</strong> ...</td><td colspan="2">... <span class="note">DATE.</span> <a href="#d2">Design</a></td></tr>
-  <tr class="closed"><td><span class="st closed">CLOSED</span></td><td><strong>D3.</strong> A question that was withdrawn?</td><td colspan="2">Withdrawn: replaced by D4. <span class="note">DATE.</span> <a href="#d4">Design</a></td></tr>
-</table>
-<p class="note">2 OPEN, 3 CLOSED. The answer to D4 opens further questions. Or: none of the OPEN rows opens a further question.</p>
-
-<h2 id="next">Next steps</h2>
-<p>Proposed order. None of it is started, and steps N to M depend on the decisions above.</p>
-<ol>
-  <li>...</li>
-</ol>
-
-<h2 id="risks">Risks and limits</h2>
-
-<h3>Operational limits</h3>
-<ul>
-  <li>...</li>
-</ul>
-
-<h3>What changed for clients</h3>
-<ul>
-  <li>...</li>
-</ul>
-
-<h3>Not tested</h3>
-<ul>
-  <li><strong>Area:</strong> what was not tested and why.</li>
-</ul>
-
-<h2 id="evidence">Evidence</h2>
-
-<h3>State</h3>
-<table>
-  <tr><th>Where</th><th>State</th></tr>
-  <tr><td>Deployment</td><td>What it runs</td></tr>
-  <tr><td>Repository, branch</td><td>Committed or not</td></tr>
-</table>
-
-<h3>Check results</h3>
-<p>Where each check ran.</p>
-<table>
-  <tr><th>Check</th><th>Result</th></tr>
-  <tr><td>Name of the check</td><td><span class="ok">N of N</span></td></tr>
-  <tr><td>Name of the check</td><td><span class="ok">N pass</span>, <span class="warn">M fail</span>. Why they fail.</td></tr>
-</table>
-
-<h3>Code changes</h3>
-<table>
-  <tr><th>File</th><th class="num">Lines</th><th>What it does</th></tr>
-  <tr><td><code>path/file</code></td><td class="num">0</td><td>...</td></tr>
-</table>
+-->
 
 </body>
 </html>
